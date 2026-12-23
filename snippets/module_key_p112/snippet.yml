@@ -1,0 +1,3 @@
+name: module_key_p112
+append:
+  EXTRA_DTC_OVERLAY_FILE: module_key_p112.overlay

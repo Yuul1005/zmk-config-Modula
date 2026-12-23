@@ -8,12 +8,14 @@
                <&msc MOVE_Y(ZMK_POINTING_DEFAULT_MOVE_VAL * MOUSE_UNIT_SCROLL_MULTIPLIER)>;
 };
 
+/* Under-MCU bay, J3: ENC_A P0.04 (JP1), ENC_B P0.05 (JP2), IO2 P1.12 (JP3), IO1 P1.15 (JP4).
+ * JP1-JP4 on the left main PCB must be bridged. */
 /* Both halves need the combo/keymap; only the left half owns the GPIOs. */
 #ifdef MODULA_LEFT
 &right_encoder {
     status = "okay";
-    a-gpios = <&gpio0 16 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-    b-gpios = <&gpio1 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    a-gpios = <&gpio0 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    b-gpios = <&gpio0 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
     /* EC05E1220202: 12 A/B cycles x 4 quadrature transitions. */
     steps = <48>;
 };

@@ -82,10 +82,6 @@
     matrix {
         kscan = <&kscan1>;
     };
-    direct {
-        row-offset = <6>;
-        kscan = <&kscan2>;
-    };
   };
 
   kscan1: kscan1 {
@@ -101,13 +97,6 @@
       ;
   };
     
-  kscan2: kscan2 {
-    compatible = "zmk,kscan-mock";
-    columns = <0>;
-    rows = <0>;
-    events = <0>;
-  };
-
   // LEDs
   // leds {
   //   compatible = "gpio-leds";
